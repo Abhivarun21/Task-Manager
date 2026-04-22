@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Task Manager</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <button id="theme-toggle" class="theme-btn">🌙</button>
+
+  <header class="header">
+    <h1>Task Manager</h1>
+    <p class="sub">Beautiful UI • Smooth Hover • Drag & Drop • localStorage</p>
+  </header>
+
+  <main class="container">
+
+    <!-- Add/Edit Task Panel -->
+    <section class="panel add-panel">
+      <h2>Add / Edit Task</h2>
+
+      <form id="task-form">
+        <input id="task-title" type="text" placeholder="Task title" required />
+        <textarea id="task-desc" placeholder="Description"></textarea>
+
+        <div class="row">
+          <label>
+            Priority
+            <select id="task-priority">
+              <option value="High">High</option>
+              <option value="Medium" selected>Medium</option>
+              <option value="Low">Low</option>
+            </select>
+          </label>
+
+          <label>
+            Category
+            <input id="task-category" type="text" placeholder="Work / Study" />
+          </label>
+
+          <label>
+            Due
+            <input id="task-due" type="date" />
+          </label>
+        </div>
+
+        <input type="hidden" id="editing-id" />
+
+        <div class="row">
+          <button id="save-btn" type="submit">Add Task</button>
+          <button type="button" id="clear-btn" class="muted">Clear All</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Filters Panel -->
+    <section class="panel control-panel">
+      <h2>Filters</h2>
+
+      <div class="filters">
+        <label>
+          Status
+          <select id="filter-status">
+            <option value="all">All</option>
+            <option value="pending" selected>Pending</option>
+            <option value="completed">Completed</option>
+          </select>
+        </label>
+
+        <label>
+          Priority
+          <select id="filter-priority">
+            <option value="all">All</option>
+            <option value="High">High</option>
+            <option value="Medium">Medium</option>
+            <option value="Low">Low</option>
+          </select>
+        </label>
+
+        <label>
+          Category
+          <input id="filter-category" type="text" placeholder="Category" />
+        </label>
+
+        <label>
+          Search
+          <input id="search-text" type="search" placeholder="Search tasks..." />
+        </label>
+
+        <button id="show-all" class="muted">Reset Filters</button>
+      </div>
+    </section>
+
+    <!-- Task List -->
+    <section class="panel board-panel">
+      <h2>Tasks</h2>
+
+      <!-- Progress Bar -->
+      <div class="progress-wrapper">
+        <span id="progress-text">0% Completed</span>
+        <div class="progress-bar">
+          <div id="progress-fill"></div>
+        </div>
+      </div>
+
+      <div id="task-list" class="task-list"></div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+
+</body>
+</html>

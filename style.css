@@ -1,0 +1,171 @@
+/* Modern Dark UI with Glassmorphism Effects */
+
+:root{
+  --bg1:#0A0F1F;
+  --bg2:#111827;
+  --glass:rgba(255,255,255,0.07);
+  --accent:#6366F1;
+  --accent-hover:#7c7efb;
+  --text:#E7ECF3;
+  --muted:#9ba3b9;
+  --radius:14px;
+  --shadow:0 8px 24px rgba(0,0,0,0.45);
+  font-family:"Poppins",sans-serif;
+}
+
+*{box-sizing:border-box;}
+body{
+  margin:0;
+  background:linear-gradient(135deg,var(--bg1),var(--bg2));
+  color:var(--text);
+  padding:30px;
+}
+
+/* HEADER */
+.header{text-align:center;margin-bottom:25px;}
+.header h1{font-size:34px;margin:0;}
+.header .sub{color:var(--muted);margin-top:6px;font-size:14px;}
+
+/* GRID LAYOUT */
+.container{
+  display:grid;
+  grid-template-columns:350px 350px 1fr;
+  gap:24px;
+}
+
+/* PANEL GLASS EFFECT */
+.panel{
+  background:var(--glass);
+  padding:20px;
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  backdrop-filter:blur(12px);
+  transition:0.25s;
+}
+.panel:hover{background:rgba(255,255,255,0.10);}
+.panel h2{margin-top:0;font-size:20px;font-weight:600;}
+
+/* INPUTS */
+input,textarea,select{
+  width:100%;
+  padding:12px;
+  margin:8px 0 14px 0;
+  border:none;
+  border-radius:var(--radius);
+  background:rgba(255,255,255,0.09);
+  color:var(--text);
+  outline:none;
+  transition:0.25s;
+}
+input:hover,textarea:hover,select:hover{background:rgba(255,255,255,0.14);}
+input:focus,textarea:focus,select:focus{
+  border:1px solid var(--accent);
+  box-shadow:0 0 0 3px rgba(99,102,241,0.35);
+}
+
+/* DARK DROPDOWN FIX */
+select option{background:#1e293b !important;color:white !important;}
+
+/* BUTTONS */
+button{
+  padding:10px 16px;
+  border:none;
+  border-radius:var(--radius);
+  cursor:pointer;
+  background:var(--accent);
+  color:white;
+  font-weight:600;
+  transition:0.25s;
+  box-shadow:0 5px 14px rgba(99,102,241,0.45);
+}
+button:hover{transform:translateY(-2px);background:var(--accent-hover);}
+button.muted{background:rgba(255,255,255,0.10);color:var(--muted);box-shadow:none;}
+button.muted:hover{background:rgba(255,255,255,0.20);color:white;}
+
+/* TASK LIST */
+.task-list{display:flex;flex-direction:column;gap:16px;}
+
+/* TASK CARD */
+.task{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  padding:16px;
+  border-radius:var(--radius);
+  background:rgba(255,255,255,0.08);
+  box-shadow:var(--shadow);
+  cursor:grab;
+  transition:0.2s;
+}
+.task:hover{transform:translateY(-3px);background:rgba(255,255,255,0.14);}
+.task.dragging{opacity:0.6;transform:scale(0.98);}
+
+.task h3{margin:0;font-size:18px;font-weight:600;}
+.task p{margin-top:6px;font-size:14px;color:var(--muted);}
+
+.badges{margin-top:10px;display:flex;gap:8px;}
+.badge{background:rgba(255,255,255,0.15);padding:5px 10px;font-size:12px;border-radius:999px;}
+.priority-High{background:rgba(255,95,95,0.25);color:#ff5f5f;}
+.priority-Medium{background:rgba(245,190,70,0.25);color:#eab308;}
+.priority-Low{background:rgba(56,245,135,0.25);color:#22c55e;}
+
+.controls{display:flex;flex-direction:column;gap:10px;}
+.icon-btn{
+  padding:8px 10px;border-radius:var(--radius);
+  background:rgba(255,255,255,0.10);color:var(--muted);transition:0.2s;
+}
+.icon-btn:hover{background:var(--accent);color:white;transform:translateY(-2px);}
+
+/* PROGRESS BAR */
+.progress-wrapper{margin-bottom:18px;}
+.progress-bar{
+  width:100%;
+  min-width:100%;     /* <<< ADD THIS LINE */
+  height:12px;
+  background:rgba(255,255,255,0.12);
+  border-radius:999px;
+  overflow:hidden;
+  margin-top:6px;
+
+
+}
+
+#progress-fill{
+  height:100%;width:0%;
+  background:var(--accent);
+  border-radius:999px;
+  transition:width 0.35s ease;
+
+}
+#progress-text{font-size:14px;color:var(--muted);}
+
+/* RESPONSIVE */
+@media(max-width:1100px){.container{grid-template-columns:1fr 1fr;}}
+@media(max-width:768px){.container{grid-template-columns:1fr;}}
+
+.theme-btn{
+  position:absolute;
+  top:20px;
+  right:30px;
+  background:rgba(255,255,255,0.1);
+  color:var(--text);
+  padding:10px 14px;
+  font-size:18px;
+  border-radius:50%;
+  cursor:pointer;
+  border:none;
+}
+.theme-btn:hover{
+  background:rgba(255,255,255,0.2);
+}
+
+/* LIGHT MODE */
+body.light-mode{
+  --bg1:#e5e7eb;
+  --bg2:#f8fafc;
+  --text:#0f172a;
+  --muted:#475569;
+  --glass:rgba(0,0,0,0.08);
+}
+body.light-mode .panel{background:rgba(0,0,0,0.05);}
+body.light-mode .task{background:rgba(0,0,0,0.08);}
